@@ -63,7 +63,7 @@
   const cn = el("text", { x: CX, y: CY + 58, "text-anchor": "middle", class: "center-name" });
   cn.textContent = "Tuba Ali";
   const cs = el("text", { x: CX, y: CY + 74, "text-anchor": "middle", class: "center-sub" });
-  cs.textContent = "traversing all four";
+  cs.textContent = window.t ? t("traversing all four") : "traversing all four";
 
   /* ---- project dots ----
      quadrant spans 90°; t=0..1 maps inside with 12° padding each side */
@@ -94,7 +94,7 @@
       `<span class="eyebrow" style="color:${qColor(p.quadrant)}">${QUADRANTS[p.quadrant].label}</span>
        <h3>${p.title}</h3>
        <div class="meta">${p.org}${p.year ? " · " + p.year : ""}</div>
-       <div class="blurb">${p.blurb}${p.link ? ` <a href="${p.link}" target="_blank" rel="noopener">View →</a>` : ""}</div>`;
+       <div class="blurb">${p.blurb}${p.link ? ` <a href="${p.link}" target="_blank" rel="noopener">${window.t ? t("View →") : "View →"}</a>` : ""}</div>`;
     dots.forEach(d => d.circle.classList.toggle("dim", d.p !== p));
     document.querySelectorAll(".quad-col li").forEach(n => n.classList.toggle("hot", n === li));
   }
