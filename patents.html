@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuba Ali — Patents</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .pat-links { margin-top: 4px; font-size: 13px; }
+  .pat-links a { color: var(--ink-2); margin-right: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Tuba Ali</h1>
+    <p>Granted Japanese patents</p>
+  </div>
+  <nav>
+    <a href="index.html">Compass</a>
+    <a href="sprint.html">AI Sprint</a>
+    <a href="network.html">Network</a>
+    <a href="patents.html" class="active">Patents</a>
+  </nav>
+</header>
+
+<main>
+  <p class="section-note">
+    10 granted Japanese patents in payments, points, advertising and campaign technology, filed by Rakuten Group, Inc.
+    with me as an inventor. Each one links to its record on Espacenet and Google Patents.
+  </p>
+
+  <h2 class="page-h2">Patents</h2>
+  <div class="rows" id="patentRows"></div>
+</main>
+
+<footer>Patent records: Japan Patent Office, via Espacenet (European Patent Office) and Google Patents.</footer>
+
+<script>
+  /* reg: registration date in Japan; pub: date the grant was published */
+  const PATENTS = [
+    { no: "JP7847249B2", reg: "Apr 8, 2026",  pub: "Apr 16, 2026", title: "Information processing system, information processing method, program, and information processing device" },
+    { no: "JP7827798B1", reg: "Mar 2, 2026",  pub: "Mar 10, 2026", title: "Information processing device, information processing system, information processing method, and program" },
+    { no: "JP7826405B1", reg: "Feb 27, 2026", pub: "Mar 9, 2026",  title: "Information processing device, information processing system, information processing method, and program" },
+    { no: "JP7749071B1", reg: "",             pub: "Oct 3, 2025",  title: "Information processing system, information processing method, and program" },
+    { no: "JP7730963B1", reg: "Aug 20, 2025", pub: "Aug 28, 2025", title: "Information processing device, information processing method, and program" },
+    { no: "JP7713543B1", reg: "Jul 16, 2025", pub: "Jul 25, 2025", title: "Campaign creation system, campaign creation method, and program" },
+    { no: "JP7711276B1", reg: "Jul 11, 2025", pub: "Jul 22, 2025", title: "Information processing device, information processing system, information processing method, and program" },
+    { no: "JP7649903B1", reg: "Mar 12, 2025", pub: "Mar 21, 2025", title: "Information processing system, information processing method, program, and information processing device" },
+    { no: "JP7603130B1", reg: "Dec 11, 2024", pub: "Dec 19, 2024", title: "Advertisement display system and advertisement display method" },
+    { no: "JP7540062B1", reg: "",             pub: "Aug 26, 2024", title: "Point program operation system, point program operation method, and computer program" },
+  ];
+  const host = document.getElementById("patentRows");
+  PATENTS.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "row-item";
+    div.id = p.no;
+    div.innerHTML =
+      `<div class="when">${p.reg ? "Registered " + p.reg : "Published " + p.pub}</div>
+       <div class="what"><strong>${p.no}</strong><span class="org">· Rakuten Group, Inc.</span>
+         <div class="note">${p.title}</div>
+         <div class="pat-links">
+           <a href="https://worldwide.espacenet.com/patent/search?q=pn%3D${p.no}" target="_blank" rel="noopener">Espacenet →</a>
+           <a href="https://patents.google.com/patent/${p.no}/en" target="_blank" rel="noopener">Google Patents →</a>
+         </div></div>`;
+    host.appendChild(div);
+  });
+</script>
+</body>
+</html>
