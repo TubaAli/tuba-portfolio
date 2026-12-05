@@ -42,7 +42,7 @@ html, body.home { overflow-x: clip; }
 .hero-sub { font-size: clamp(16px, 1.6vw, 18.5px); color: var(--ink-2); max-width: 500px; margin-top: 20px; line-height: 1.55; }
 .hero .panel {
   position: relative; top: auto; margin-top: 26px; min-height: 150px; max-width: 470px;
-  background: rgba(255,251,247,.82); backdrop-filter: blur(6px); border: 1px solid var(--rose);
+  background: rgba(255,251,247,.82); border: 1px solid var(--rose);
   border-left: 4px solid var(--kesari); border-radius: 18px; transition: box-shadow .3s ease;
 }
 .hero .panel:not(.empty) { box-shadow: 0 14px 36px rgba(92,17,66,.10); animation: cardin .45s ease; }
@@ -53,9 +53,8 @@ html, body.home { overflow-x: clip; }
 .compass-stage { position: relative; margin: 0 -40px 0 -20px; }
 .compass-stage::before {           /* a disc of lace light behind the compass, turning slowly */
   content: ""; position: absolute; inset: 4% 12%; border-radius: 50%; z-index: -1;
-  background: radial-gradient(circle, rgba(255,240,210,1) 0%, rgba(255,226,190,.7) 45%, rgba(255,226,190,0) 72%);
-  -webkit-mask: var(--lace) center / 70px 70px repeat; mask: var(--lace) center / 70px 70px repeat;
-  animation: spin 120s linear infinite;
+  background: url("lace-disc.webp") center / contain no-repeat;
+  will-change: transform; animation: spin 120s linear infinite;
 }
 .compass-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
 .compass-sun {
@@ -67,12 +66,15 @@ html, body.home { overflow-x: clip; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* compass motion */
-.beam { transform-box: view-box; transform-origin: 490px 410px; animation: sweep 14s linear infinite; mix-blend-mode: multiply; }
-@keyframes sweep { to { transform: rotate(360deg); } }
-.ray { stroke: var(--kesari); stroke-width: 2; stroke-linecap: round; opacity: .25; animation: twinkle 4s ease-in-out infinite; }
-@keyframes twinkle { 50% { opacity: .75; } }
-.sun-halo { transform-box: fill-box; transform-origin: center; animation: halo 3.4s ease-in-out infinite; }
-@keyframes halo { 50% { transform: scale(1.06); opacity: .6; } }
+.compass-beam {
+  position: absolute; left: 50%; top: 50%; width: 58.2%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none; will-change: transform;
+  background: conic-gradient(from -15deg, rgba(244,120,45,.22), rgba(244,120,45,0) 30deg, rgba(244,120,45,0) 360deg);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 71%); mask-image: radial-gradient(circle, #000 30%, transparent 71%);
+  animation: sweep 14s linear infinite;
+}
+@keyframes sweep { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.ray { stroke: var(--kesari); stroke-width: 2; stroke-linecap: round; opacity: .35; }
 .dot-g { transform-box: view-box; transform-origin: 490px 410px; animation: bloom .9s cubic-bezier(.2,.9,.3,1.3) both; }
 @keyframes bloom { from { opacity: 0; transform: scale(.25) rotate(-25deg); } }
 
@@ -107,7 +109,7 @@ html, body.home { overflow-x: clip; }
 .rose-lines circle, .rose-lines path { fill: none; stroke: var(--lilac); stroke-width: .3; stroke-dasharray: 1 1.6; vector-effect: non-scaling-stroke; }
 .rose-lines circle { stroke-width: 1.5; }
 .rose-lines path { stroke-width: 1.5; }
-.node { margin: 0; background: rgba(255,251,247,.92); border: 1px solid var(--hairline); border-radius: 22px; padding: 16px; position: relative; backdrop-filter: blur(4px); }
+.node { margin: 0; background: rgba(255,251,247,.92); border: 1px solid var(--hairline); border-radius: 22px; padding: 16px; position: relative; }
 .node img { width: 100%; height: 150px; object-fit: contain; display: block; border-radius: 12px; background: #fbf7f2; mix-blend-mode: multiply; }
 .node figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .node figcaption strong { display: block; color: var(--koki); font-size: 15.5px; margin-bottom: 4px; line-height: 1.3; }
@@ -152,7 +154,8 @@ html, body.home { overflow-x: clip; }
 .olo-band::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--kesari); opacity: .9; z-index: 0; }
 .olo-band > * { position: relative; z-index: 1; }
 .olo-media { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: repeat(2, minmax(0,1fr)); gap: 10px; height: 460px; }
-.olo-media video { min-height: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; background: var(--koki); display: block; }
+.olo-media img { min-height: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; background: var(--koki); display: block; transition: transform .3s ease; }
+.olo-media:hover img { transform: scale(1.02); }
 .olo-media .tall { grid-row: span 2; }
 .olo-text .kicker { color: var(--akane); }
 .olo-text p:not(.kicker) { font-size: 17px; color: var(--koki); margin: 16px 0 24px; }
@@ -253,3 +256,8 @@ html, body.home { overflow-x: clip; }
 
 /* hero compass: keep the other dots visible while one is selected */
 .hero-compass .dot.dim { opacity: .72; }
+
+/* nothing loops while it's off screen */
+.paused-hero .compass-beam, .paused-hero .compass-stage::before, .paused-hero .core-ring,
+.paused-hero .home header::before, .paused-road .stops li.next .stop-dot { animation-play-state: paused; }
+.home.paused-hero header::before { animation-play-state: paused; }

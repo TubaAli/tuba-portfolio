@@ -87,7 +87,7 @@ const PROJECTS = [
     title: "Olo — a dancing robot", core: true,
     org: "APS-II · SDS · Chiba Institute of Technology", year: "2026",
     blurb: "A 6-leg, 12-servo centipede robot I designed, printed, wired and coded to match my dance energy. Pat it and it dances, pick it up and it panics, clap and it runs its routine.",
-    link: "olo.html" },
+    link: "https://tubaali.github.io/olo/" },
   { quadrant: "art", t: 0.45, r: 0.60,
     title: "VISTORA — AI sign-language translation",
     org: "JITTN", year: "2025–",

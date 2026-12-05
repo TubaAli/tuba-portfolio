@@ -19,12 +19,13 @@
   }), { rootMargin: "200px" });
   document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
 
-  /* the light shifts a little as you move through the room */
-  let ticking = false;
-  addEventListener("scroll", () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { document.documentElement.style.setProperty("--sy", scrollY); ticking = false; });
-  }, { passive: true });
+  /* pause looping animations when they're off screen */
+  const pause = (sel, cls) => {
+    const el = document.querySelector(sel); if (!el) return;
+    new IntersectionObserver(([e]) => document.body.classList.toggle(cls, !e.isIntersecting)).observe(el);
+  };
+  pause(".hero", "paused-hero");
+  pause(".road", "paused-road");
 
   /* gentle reveal as you scroll the story */
   const targets = document.querySelectorAll(".trio article, .os-intro, .node, .stops li, .olo-band, .invite, .manifesto");

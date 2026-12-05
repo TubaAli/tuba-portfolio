@@ -60,16 +60,9 @@
   const DR = SUN ? 13 : 9;            /* dot radius */
   /* ---- sunlight sweeping round the compass (hero only) ---- */
   if (SUN) {
-    const defs = el("defs", {});
-    const g = el("radialGradient", { id: "beamGrad", cx: CX, cy: CY, r: R, gradientUnits: "userSpaceOnUse" }, defs);
-    el("stop", { offset: "0", "stop-color": "#F4782D", "stop-opacity": ".35" }, g);
-    el("stop", { offset: ".7", "stop-color": "#F4782D", "stop-opacity": ".10" }, g);
-    el("stop", { offset: "1", "stop-color": "#F4782D", "stop-opacity": "0" }, g);
-    const [bx1, by1] = pt(105, R), [bx2, by2] = pt(75, R);
-    el("path", { d: `M ${CX} ${CY} L ${bx1} ${by1} A ${R} ${R} 0 0 1 ${bx2} ${by2} Z`, fill: "url(#beamGrad)", class: "beam" });
     for (let d = 0; d < 360; d += 7.5) {           /* short sun rays round the rim */
       const [x1, y1] = pt(d, R + 6), [x2, y2] = pt(d, R + (d % 15 ? 12 : 20));
-      el("line", { x1, y1, x2, y2, class: "ray", style: `animation-delay:${(d / 360) * 4}s` });
+      el("line", { x1, y1, x2, y2, class: "ray" });
     }
   }
 
