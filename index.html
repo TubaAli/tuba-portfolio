@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tuba Ali — Builder · Explorer · Bridge</title>
-<meta name="description" content="Tuba Ali — I build, I explore, I bridge people across cultures. My compass, where I'm heading, and an invitation to walk together.">
+<meta name="description" content="Tuba Ali builds products, explores across fields, and connects people from different cultures. Her compass, where she's heading, and an invitation to work together.">
 <script>try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(l==="ja")document.documentElement.lang="ja"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
@@ -16,7 +16,7 @@
 <header>
   <div class="brand">
     <h1>Tuba Ali</h1>
-    <p data-i18n="tagline">Builder · Explorer · Bridge — Tokyo</p>
+    <p data-i18n="tagline">Builder · Explorer · Bridge · Tokyo</p>
   </div>
   <div class="header-right">
     <nav>
@@ -33,25 +33,29 @@
   </div>
 </header>
 
-<!-- ============ 1. HERO ============ -->
-<section class="hero komorebi">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <p class="greet" aria-label="Hello in four languages"><span id="greet">Hello</span></p>
-      <h2 class="hero-h" data-i18n="heroH">I build.<br>I explore.<br><em>I bridge.</em></h2>
-      <p class="hero-sub" data-i18n="heroSub">I make things, from AI agents for millions of people to a robot that dances. I also build relationships, and I connect people across cultures, languages and traditions, between India, Japan and beyond.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#compass-of-me" data-i18n="ctaCompass">Read my compass ↓</a>
-        <a class="btn ghost" href="#invite" data-i18n="ctaWalk">Walk with me →</a>
-      </div>
+<!-- ============ 1. HERO: me + my creativity compass ============ -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="greet" aria-label="Hello in several languages"><span id="greet">Hello</span></p>
+    <h2 class="hero-h" data-i18n="heroH">I build.<br>I explore.<br><em>I bridge.</em></h2>
+    <p class="hero-sub" data-i18n="heroSub">I'm Tuba. I design and build products, from AI agents used by millions of people to a six-legged robot that dances. I also build relationships, and I bring together people from different cultures and traditions.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#compass-of-me" data-i18n="ctaCompass">My compass ↓</a>
+      <a class="btn ghost" href="#invite" data-i18n="ctaWalk">Work with me →</a>
     </div>
-    <figure class="sun">
-      <div class="sun-disc">
+    <aside class="panel empty" id="detail">
+      <span data-i18n="selectDot">Each dot is a project I've worked on.<br>Tap one to read about it.</span>
+    </aside>
+  </div>
+
+  <div class="hero-compass">
+    <div class="compass-stage">
+      <svg id="compass" data-sun="1" data-tour="1" viewBox="0 0 980 820" role="img" aria-label="My projects on the Krebs Cycle of Creativity: science, engineering, design and art"></svg>
+      <div class="compass-sun">
         <video src="olo/coding.mp4" poster="olo/coding.jpg" autoplay muted loop playsinline></video>
       </div>
-      <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg>
-      <figcaption data-i18n="sunCap">Me, coding Olo, my first robot</figcaption>
-    </figure>
+    </div>
+    <p class="sun-cap" data-i18n="sunCap">In the middle: me, coding Olo, my first robot</p>
   </div>
 </section>
 
@@ -62,17 +66,17 @@
     <article>
       <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="3"/><path d="M8 24h32M24 8v32M16 8v32M32 8v32M8 16h32M8 32h32"/></svg>
       <h3 data-i18n="t1h">Builder</h3>
-      <p data-i18n="t1p">Seven years of payments platforms and AI agents for 50M+ people, and 10 granted patents. Now I'm taking software into hardware with a dancing robot.</p>
+      <p data-i18n="t1p">Seven years building payment platforms, UX and AI agents at Fast Retailing (Uniqlo) and Rakuten, for products with 50M+ users. 10 granted patents. This year I built my first robot.</p>
     </article>
     <article>
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/><path class="fill" d="M24 14l4 10-4 10-4-10z"/></svg>
       <h3 data-i18n="t2h">Explorer</h3>
-      <p data-i18n="t2p">I never stay in one lane. At SDS, Japan's first AI-native school, I map my work across science, engineering, design and art.</p>
+      <p data-i18n="t2p">I don't stay in one field. At SDS, Japan's first AI-native school, I work across science, engineering, design and art.</p>
     </article>
     <article>
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34 Q24 6 44 34"/><path d="M4 34h40M12 34v-7M20 34v-11M28 34v-11M36 34v-7"/></svg>
       <h3 data-i18n="t3h">Bridge</h3>
-      <p data-i18n="t3p">From India, in Tokyo since 2019, working in Japanese, English, Hindi and Urdu. Relationships are what I build most carefully.</p>
+      <p data-i18n="t3p">I'm from India and have lived in Japan since 2019. I work in four languages, and I love bringing people from different countries and traditions to the same table.</p>
     </article>
   </section>
 
@@ -81,7 +85,7 @@
     <div class="os-intro">
       <p class="kicker" data-i18n="osKick">My compass</p>
       <h2 class="big-h" data-i18n="osH">Where I am, and where I'm going</h2>
-      <p data-i18n="osP">In coaching sessions with my mentor, I wrote a <strong>Personal OS</strong>: a map of what gives me energy, what drains it, and where I'm heading. Here it is in five pictures.</p>
+      <p data-i18n="osP">During coaching sessions with my mentor, I wrote down how I work: what gives me energy, what drains it, and where I want to go. We called it my <strong>Personal OS</strong>. These are five pages from it.</p>
     </div>
     <img class="os-cover" src="os/cover.jpg" alt="The cover of Tuba's Personal OS notebook" loading="lazy">
 
@@ -94,26 +98,25 @@
         <span class="dir">N</span>
         <img src="os/umbrella.jpg" alt="An umbrella above the rain" loading="lazy">
         <figcaption><strong data-i18n="nH">Where I'm going: the Product Person</strong>
-          <span data-i18n="nP">I want to make things that don't just work: they give people <em>wakuwaku</em> (excitement) and feel as comfortable as a favourite shirt. Bad days are only rain. I keep looking up at the umbrella.</span></figcaption>
+          <span data-i18n="nP">I want to make products people enjoy using, not just products that work. On bad days I remind myself the rain will pass, and I look up at the umbrella.</span></figcaption>
       </figure>
 
       <figure class="node w">
         <span class="dir">W</span>
         <img src="os/hold.jpg" alt="Hands crossed on the chest" loading="lazy">
-        <figcaption><strong data-i18n="wH">How I keep my axis: the Hold</strong>
-          <span data-i18n="wP">When parents, colleagues, society and my own pressure pull me in four directions, I put a hand on my chest, breathe, and come back to my centre.</span></figcaption>
+        <figcaption><strong data-i18n="wH">How I keep my balance: the Hold</strong>
+          <span data-i18n="wP">When I feel pulled by expectations from family, colleagues, society and myself, I put a hand on my chest, take a breath and come back to my center.</span></figcaption>
       </figure>
 
       <figure class="node c">
         <div class="window"><img src="os/window.jpg" alt="A window with sunlight through leaves" loading="lazy"></div>
         <figcaption><strong data-i18n="cH">My source: a room full of komorebi</strong>
-          <span data-i18n="cP">Sunlight through leaves (木漏れ日). Five things fill that room:</span></figcaption>
+          <span data-i18n="cP">Komorebi (木漏れ日) is sunlight coming through leaves. In that room I find four things. I made this website to feel like that room.</span></figcaption>
         <ul class="values">
-          <li data-i18n="v1">Support: never alone</li>
+          <li data-i18n="v1">Support</li>
           <li data-i18n="v2">Relax &amp; diversity</li>
           <li data-i18n="v3">Fun &amp; collaboration</li>
           <li data-i18n="v4">Kindness</li>
-          <li data-i18n="v5">Karma &amp; my own pace</li>
         </ul>
       </figure>
 
@@ -121,14 +124,14 @@
         <span class="dir">E</span>
         <img src="os/charge.jpg" alt="An open field with energy flowing" loading="lazy">
         <figcaption><strong data-i18n="eH">Where I am: a zero-to-one person</strong>
-          <span data-i18n="eP">Rigid boxes drain me. Open fields charge me: freedom, open dialogue, building from scratch. Give me a blank page and real people, and I light up.</span></figcaption>
+          <span data-i18n="eP">Rigid rules and repetitive work drain me. Freedom, open conversations and starting from a blank page give me energy.</span></figcaption>
       </figure>
 
       <figure class="node s">
         <span class="dir">S</span>
-        <img src="os/ticket.jpg" alt="A ticket for a one-day café event" loading="lazy">
-        <figcaption><strong data-i18n="sH">How I test my future: small</strong>
-          <span data-i18n="sP">Before any big leap, I prototype it lightly: a one-day café with friends, a robot for a party. I feel what really excites me, with my body, not just my head.</span></figcaption>
+        <img src="os/notebook.jpg" alt="A handwritten notebook of ideas" loading="lazy">
+        <figcaption><strong data-i18n="sH">How I think: in blocks, on paper</strong>
+          <span data-i18n="sP">When a problem feels too big, I give myself five minutes, then break it into small, medium and large blocks. I write it by hand, in pen I can't erase.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -136,25 +139,25 @@
   <!-- ============ 4. THE ROAD ============ -->
   <section class="road">
     <p class="kicker" data-i18n="roadKick">The road from here</p>
-    <h2 class="big-h" data-i18n="roadH">Bringing tech out of the screen, into rooms full of people</h2>
+    <h2 class="big-h" data-i18n="roadH">From screens to the real world</h2>
     <ol class="stops">
       <li>
         <span class="stop-dot"></span>
         <b data-i18n="r1t">Now</b>
         <h4 data-i18n="r1h">Software &amp; AI</h4>
-        <p data-i18n="r1p">Senior Product Manager building AI agents for platforms that serve 50M+ people. Master's at SDS.</p>
+        <p data-i18n="r1p">Senior Product Manager at Rakuten Payment, building AI agents for 50M+ users. Master's student at SDS.</p>
       </li>
       <li>
         <span class="stop-dot"></span>
-        <b data-i18n="r2t">Bridging</b>
-        <h4 data-i18n="r2h">Screens → hands → hearts</h4>
-        <p data-i18n="r2p"><a href="olo.html">Olo</a>, my first hardware build. <a href="sprint.html">AI Sprint</a> for 10 small businesses. A Japan ↔ India technology corridor.</p>
+        <b data-i18n="r2t">In progress</b>
+        <h4 data-i18n="r2h">Software to hardware</h4>
+        <p data-i18n="r2p"><a href="olo.html">Olo</a>, my first robot. <a href="sprint.html">AI Sprint</a>, helping 10 small businesses. Live-Tech Highway, a platform between Japan and India.</p>
       </li>
       <li class="next">
         <span class="stop-dot"></span>
         <b data-i18n="r3t">Next</b>
         <h4 data-i18n="r3h">The Product Person</h4>
-        <p data-i18n="r3p">Products people meet face to face: warm, natural, playful. Not leaving tech, but bringing it into the real world.</p>
+        <p data-i18n="r3p">Products people can touch and use together in person. Simple, warm, and built with technology.</p>
       </li>
     </ol>
   </section>
@@ -164,12 +167,12 @@
     <div class="olo-media">
       <video class="tall" data-src="olo/dance-final.mp4" poster="olo/dance-final.jpg" muted loop playsinline></video>
       <video data-src="olo/six-legs.mp4" poster="olo/six-legs.jpg" muted loop playsinline></video>
-      <video data-src="olo/alive.mp4" muted loop playsinline></video>
+      <video data-src="olo/party.mp4" poster="olo/party.jpg" muted loop playsinline></video>
     </div>
     <div class="olo-text">
-      <p class="kicker" data-i18n="oloKick">Core of my compass · software → hardware</p>
+      <p class="kicker" data-i18n="oloKick">Software to hardware</p>
       <h2 class="big-h" data-i18n="oloH">Olo: I love dancing, so I built a dance partner</h2>
-      <p data-i18n="oloP">I'm always the last one on the dance floor. So I learned hardware, and I designed, printed, wired and coded a robot that keeps up: 6 legs, 12 servos, and a face that reacts when you pat it, clap, or pick it up.</p>
+      <p data-i18n="oloP">I'm usually the last one on the dance floor. So I learned electronics, and I designed, printed, wired and coded a robot that can keep up. It has six legs and twelve motors, and its face reacts when you pat it, clap or pick it up.</p>
       <a class="btn" href="olo.html" data-i18n="oloBtn">Meet Olo →</a>
     </div>
   </section>
@@ -177,62 +180,41 @@
   <!-- ============ 6. INVITATION ============ -->
   <section id="invite" class="invite">
     <div class="invite-head">
-      <p class="kicker" data-i18n="invKick">An invitation</p>
+      <p class="kicker" data-i18n="invKick">Let's work together</p>
       <h2 class="big-h" data-i18n="invH">Help me reach my compass.<br><em>I'll help you find yours.</em></h2>
     </div>
     <div class="invite-cols">
       <div class="inv-card">
-        <h3 data-i18n="inv1h">How you can help me</h3>
+        <h3 data-i18n="inv1h">What I'm looking for</h3>
         <ul>
-          <li data-i18n="inv1a">Introduce me to makers in robotics, hardware and physical products</li>
-          <li data-i18n="inv1b">Tell me how you built something people meet face to face</li>
-          <li data-i18n="inv1c">Build with me across Japan, India and beyond</li>
-          <li data-i18n="inv1d">Take a walk in the park with me and swap stories</li>
+          <li data-i18n="inv1a">Projects with an artistic side that reach a lot of people</li>
+          <li data-i18n="inv1b">Teams who want simple, useful UX, like the products I designed at Uniqlo and Rakuten</li>
+          <li data-i18n="inv1c">People from other cultures and traditions who want to make something together</li>
+          <li data-i18n="inv1d">A walk in the park and a good conversation</li>
         </ul>
       </div>
       <div class="swap" aria-hidden="true">⇄</div>
       <div class="inv-card give">
-        <h3 data-i18n="inv2h">What I give back</h3>
+        <h3 data-i18n="inv2h">What I can offer</h3>
         <ul>
-          <li data-i18n="inv2a">A compass session: we map your source, your box vs. open field, and your umbrella</li>
-          <li data-i18n="inv2b">We break your big, messy goal into small, medium and large blocks, together</li>
-          <li data-i18n="inv2c">Introductions to people in my network across Japan and India</li>
-          <li data-i18n="inv2d">Honest product feedback on what you're building</li>
+          <li data-i18n="inv2a">A compass session: we map what gives you energy, what drains it, and where you want to go</li>
+          <li data-i18n="inv2b">Help breaking a big goal into small, medium and large steps</li>
+          <li data-i18n="inv2c">Introductions to people I know in Japan, India and other countries</li>
+          <li data-i18n="inv2d">Honest feedback on your product</li>
         </ul>
       </div>
     </div>
     <div class="hero-cta center">
-      <a class="btn" href="https://www.linkedin.com/in/tuba-ali" target="_blank" rel="noopener" data-i18n="invBtn">Say hello on LinkedIn →</a>
-      <a class="btn ghost" href="network.html" data-i18n="invBtn2">See the people I'm connected to</a>
+      <a class="btn" href="https://www.linkedin.com/in/tuba-ali" target="_blank" rel="noopener" data-i18n="invBtn">Message me on LinkedIn →</a>
+      <a class="btn ghost" href="network.html" data-i18n="invBtn2">See my network</a>
     </div>
   </section>
 
-  <!-- ============ 7. OFF THE CLOCK ============ -->
-  <section class="life">
-    <p class="kicker" data-i18n="lifeKick">Between the blocks</p>
-    <h2 class="big-h" data-i18n="lifeH">Not just work</h2>
-    <div class="life-grid">
-      <figure><video data-src="olo/party.mp4" poster="olo/party.jpg" muted loop playsinline></video><figcaption data-i18n="l1">Dancing, always the last to leave</figcaption></figure>
-      <figure><img src="os/notebook.jpg" alt="A notebook of organic notes and a vision board" loading="lazy"><figcaption data-i18n="l2">Thinking on paper: pen that can't be erased, vision boards</figcaption></figure>
-      <figure><img src="os/cafe.jpg" alt="A sunny café street" loading="lazy"><figcaption data-i18n="l3">The café dream: face to face, in nature, white and pink</figcaption></figure>
-      <figure><img src="olo/olo-final.jpg" alt="Olo with lace skirt and party hat" loading="lazy"><figcaption data-i18n="l4">Making things cute: lace, party hats, glow</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ============ 8. WORK COMPASS ============ -->
+  <!-- ============ 7. ALL PROJECTS ============ -->
   <section class="work" id="work">
-    <p class="kicker" data-i18n="workKick">If you're curious</p>
-    <h2 class="big-h" data-i18n="workH">The work, on my creativity compass</h2>
-    <p class="section-note" data-i18n="intro">Every dot is a project, placed on the <a href="https://sds.chibatech.dev/research/" target="_blank" rel="noopener">Krebs Cycle of Creativity</a> I practise at SDS. Ringed dots are the core of my compass. Hover or tap one.</p>
-
-    <div class="compass-wrap">
-      <div class="compass-card">
-        <svg id="compass" viewBox="0 0 980 820" role="img" aria-label="Compass of projects across Science, Engineering, Design, and Art"></svg>
-      </div>
-      <aside class="panel empty" id="detail">
-        <span data-i18n="selectDot">Select a project dot<br>to see its story.</span>
-      </aside>
-    </div>
+    <p class="kicker" data-i18n="workKick">All projects</p>
+    <h2 class="big-h" data-i18n="workH">Everything on the compass</h2>
+    <p class="section-note" data-i18n="intro">The compass at the top is the <a href="https://sds.chibatech.dev/research/" target="_blank" rel="noopener">Krebs Cycle of Creativity</a>, which we use at SDS. Here is the same list by field. Projects marked ◎ are the core of my compass.</p>
     <div class="quad-lists" id="quadLists"></div>
 
     <details class="more">
@@ -250,21 +232,21 @@
     </details>
   </section>
 
-  <!-- ============ 9. MANIFESTO ============ -->
+  <!-- ============ 8. MANIFESTO ============ -->
   <section class="manifesto">
     <h2 data-i18n="manH">My manifesto</h2>
     <ol>
-      <li data-i18n="m1">I create from zero to one, and bring people <em>wakuwaku</em>.</li>
-      <li data-i18n="m2">I break complex problems into blocks and dig deep, as a living researcher.</li>
-      <li data-i18n="m3">When I feel overwhelmed, I stop for five minutes and organise.</li>
-      <li data-i18n="m4">I don't get caught in the daily rain. I keep looking up at my umbrella.</li>
-      <li data-i18n="m5">When expectations blur my way, I put a hand on my chest and return to the komorebi.</li>
+      <li data-i18n="m1">I build from zero to one, and I want people to feel excited using what I make.</li>
+      <li data-i18n="m2">I break hard problems into blocks and dig into each one.</li>
+      <li data-i18n="m3">When it gets too much, I stop for five minutes and organise.</li>
+      <li data-i18n="m4">Bad days are rain. I keep looking at the umbrella.</li>
+      <li data-i18n="m5">When other people's expectations confuse me, I put a hand on my chest and go back to the light.</li>
     </ol>
-    <p class="quote" data-i18n="manQ">"Every notebook is a book yet to be written." Let's write the next page together.</p>
+    <p class="quote" data-i18n="manQ">"Every notebook is a book yet to be written."</p>
   </section>
 </main>
 
-<footer data-i18n="footer">Illustrations from my Personal OS, made with my mentor's coaching · Colours from my brand, Tekna: "light through structure" · Compass: Neri Oxman's Krebs Cycle of Creativity, as practised at SDS, Chiba Institute of Technology.</footer>
+<footer data-i18n="footer">Illustrations from my Personal OS, made during coaching with my mentor. Colours from my brand, Tekna. Compass based on Neri Oxman's Krebs Cycle of Creativity, as practised at SDS, Chiba Institute of Technology.</footer>
 
 <div id="tip"></div>
 <script src="data.js"></script>

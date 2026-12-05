@@ -56,14 +56,37 @@
     t2.textContent = QUADRANTS[q].output;
   }
 
+  const SUN = svg.dataset.sun === "1";
+  const DR = SUN ? 13 : 9;            /* dot radius */
+  /* ---- sunlight sweeping round the compass (hero only) ---- */
+  if (SUN) {
+    const defs = el("defs", {});
+    const g = el("radialGradient", { id: "beamGrad", cx: CX, cy: CY, r: R, gradientUnits: "userSpaceOnUse" }, defs);
+    el("stop", { offset: "0", "stop-color": "#F4782D", "stop-opacity": ".35" }, g);
+    el("stop", { offset: ".7", "stop-color": "#F4782D", "stop-opacity": ".10" }, g);
+    el("stop", { offset: "1", "stop-color": "#F4782D", "stop-opacity": "0" }, g);
+    const [bx1, by1] = pt(105, R), [bx2, by2] = pt(75, R);
+    el("path", { d: `M ${CX} ${CY} L ${bx1} ${by1} A ${R} ${R} 0 0 1 ${bx2} ${by2} Z`, fill: "url(#beamGrad)", class: "beam" });
+    for (let d = 0; d < 360; d += 7.5) {           /* short sun rays round the rim */
+      const [x1, y1] = pt(d, R + 6), [x2, y2] = pt(d, R + (d % 15 ? 12 : 20));
+      el("line", { x1, y1, x2, y2, class: "ray", style: `animation-delay:${(d / 360) * 4}s` });
+    }
+  }
+
   /* ---- center: Tuba ---- */
+  if (SUN) {
+    el("circle", { cx: CX, cy: CY, r: 104, fill: "none", stroke: "var(--rose)", "stroke-width": 10, class: "sun-halo" });
+    el("circle", { cx: CX, cy: CY, r: 92, fill: "var(--akane)" });
+  } else
   el("circle", { cx: CX, cy: CY, r: 34, fill: "var(--akane)" });
+  if (!SUN) {
   const ci = el("text", { x: CX, y: CY + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "var(--page)" });
   ci.textContent = "TA";
   const cn = el("text", { x: CX, y: CY + 58, "text-anchor": "middle", class: "center-name" });
   cn.textContent = "Tuba Ali";
   const cs = el("text", { x: CX, y: CY + 74, "text-anchor": "middle", class: "center-sub" });
   cs.textContent = window.t ? t("traversing all four") : "traversing all four";
+  }
 
   /* ---- project dots ----
      quadrant spans 90°; t=0..1 maps inside with 12° padding each side */
@@ -96,23 +119,40 @@
        <div class="meta">${p.org}${p.year ? " · " + p.year : ""}</div>
        <div class="blurb">${p.blurb}${p.link ? ` <a href="${p.link}" target="_blank" rel="noopener">${window.t ? t("View →") : "View →"}</a>` : ""}</div>`;
     dots.forEach(d => d.circle.classList.toggle("dim", d.p !== p));
+    if (li && li.isConnected) {                    /* picked from the list far below: bring the card into view */
+      const r = detail.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) detail.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     document.querySelectorAll(".quad-col li").forEach(n => n.classList.toggle("hot", n === li));
+  }
+
+  /* ---- gentle tour of the core projects until someone touches the compass ---- */
+  let tourTimer = null, toured = true;
+  function stopTour() { toured = false; clearInterval(tourTimer); }
+  function startTour() {
+    const core = PROJECTS.filter(p => p.core);
+    if (!svg.dataset.tour || !core.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let i = 0;
+    const step = () => { if (toured) select(core[i++ % core.length]); };
+    setTimeout(() => { if (toured) { step(); tourTimer = setInterval(step, 4200); } }, 2600);
   }
 
   PROJECTS.forEach(p => {
     const deg = quadAngle(p.quadrant, p.t);
-    const [x, y] = pt(deg, R * p.r);
+    const [x, y] = pt(deg, SUN ? R * (0.44 + 0.56 * p.r) : R * p.r);
     const g = el("g", {});
-    const circle = el("circle", { cx: x, cy: y, r: 9, fill: qColor(p.quadrant), class: "dot" }, g);
-    if (p.core) el("circle", { cx: x, cy: y, r: 16, fill: "none", stroke: qColor(p.quadrant), "stroke-width": 2, class: "core-ring" }, g);
+    const circle = el("circle", { cx: x, cy: y, r: DR, fill: qColor(p.quadrant), class: "dot" }, g);
+    g.setAttribute("class", "dot-g");
+    g.style.animationDelay = (0.4 + dots.length * 0.07) + "s";
+    if (p.core) el("circle", { cx: x, cy: y, r: DR + 8, fill: "none", stroke: qColor(p.quadrant), "stroke-width": 2, class: "core-ring" }, g);
     const hit = el("circle", { cx: x, cy: y, r: 20, class: "dot-hit" }, g);
     const entry = { p, circle };
     dots.push(entry);
-    const over = e => { circle.setAttribute("r", 12); showTip(e, p); };
-    const out = () => { circle.setAttribute("r", 9); hideTip(); };
+    const over = e => { circle.setAttribute("r", DR + 4); showTip(e, p); };
+    const out = () => { circle.setAttribute("r", DR); hideTip(); };
     hit.addEventListener("pointermove", over);
     hit.addEventListener("pointerleave", out);
-    hit.addEventListener("click", () => select(p, entry.li));
+    hit.addEventListener("click", () => { stopTour(); select(p); });
   });
 
   /* ---- lists under the compass (also the “table view” relief) ---- */
@@ -129,9 +169,9 @@
       if (p.core) li.classList.add("core");
       const entry = dots.find(d => d.p === p);
       entry.li = li;
-      li.addEventListener("click", () => select(p, li));
-      li.addEventListener("pointerenter", () => entry.circle.setAttribute("r", 12));
-      li.addEventListener("pointerleave", () => entry.circle.setAttribute("r", 9));
+      li.addEventListener("click", () => { stopTour(); select(p, li); });
+      li.addEventListener("pointerenter", () => entry.circle.setAttribute("r", DR + 4));
+      li.addEventListener("pointerleave", () => entry.circle.setAttribute("r", DR));
       ul.appendChild(li);
     });
     col.appendChild(ul);
@@ -159,4 +199,5 @@
     c => ({ when: c.year, title: c.name, org: "· " + c.org }));
   renderRows("volunteerRows", typeof VOLUNTEERING !== "undefined" && VOLUNTEERING,
     v => ({ when: v.period, title: v.role, org: "· " + v.org, note: v.note }));
+  startTour();
 })();

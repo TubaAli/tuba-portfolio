@@ -4,8 +4,14 @@
   --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23DDC8EE' stroke-width='1'%3E%3Cpath d='M0 0L28 28L56 0M0 56L28 28L56 56M28 0V56M0 28H56'/%3E%3Ccircle cx='28' cy='28' r='9'/%3E%3C/g%3E%3C/svg%3E");
 }
 html, body.home { overflow-x: clip; }
-body.home { background: var(--cream); }
-.home header { position: relative; z-index: 3; }
+.home header { position: relative; z-index: 3; padding-top: 52px; }
+.home header::before {         /* lace curtain edge along the top of the room */
+  content: ""; position: absolute; top: 0; left: 50%; width: 100vw; height: 30px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cpath d='M0 0H60V10Q45 32 30 10Q15 32 0 10Z' fill='white' fill-opacity='.9' stroke='%23DDC8EE'/%3E%3Ccircle cx='15' cy='12' r='3.2' fill='%23FBF3EC' stroke='%23DDC8EE'/%3E%3Ccircle cx='45' cy='12' r='3.2' fill='%23FBF3EC' stroke='%23DDC8EE'/%3E%3Ccircle cx='30' cy='5' r='1.6' fill='%23EBC2D8'/%3E%3Ccircle cx='0' cy='5' r='1.6' fill='%23EBC2D8'/%3E%3Ccircle cx='60' cy='5' r='1.6' fill='%23EBC2D8'/%3E%3C/svg%3E") repeat-x 0 0 / 60px 30px;
+  transform-origin: top center; animation: curtain 6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 3px 4px rgba(92,17,66,.08));
+}
+@keyframes curtain { from { transform: translateX(-50%) skewX(-1.5deg); } to { transform: translateX(-50%) skewX(1.5deg) translateY(1px); } }
 .home .brand h1 { color: var(--akane); font-weight: 800; letter-spacing: 0; }
 .home main { max-width: 1120px; }
 .home section { scroll-margin-top: 20px; }
@@ -25,50 +31,50 @@ body.home { background: var(--cream); }
 .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .hero-cta.center { justify-content: center; }
 
-/* ---------- 1. hero with komorebi light ---------- */
-.hero { position: relative; isolation: isolate; padding: 30px 24px 70px; overflow: hidden; overflow: clip; }
-.komorebi::before {          /* lattice of light */
-  content: ""; position: absolute; inset: -40px 0 0; z-index: -2;
-  background: var(--lattice); opacity: .55;
-  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%);
-          mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%);
+/* ---------- 1. hero: me + the creativity compass ---------- */
+.hero {
+  position: relative; max-width: 1120px; margin: 0 auto; padding: 18px 24px 70px;
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 12px; align-items: center;
 }
-.komorebi::after {           /* dappled sunlight drifting like leaves */
-  content: ""; position: absolute; inset: -60px -10% 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(120px 90px at 18% 30%, rgba(244,120,45,.18), transparent 70%),
-    radial-gradient(160px 120px at 82% 22%, rgba(235,194,216,.55), transparent 70%),
-    radial-gradient(140px 100px at 62% 78%, rgba(221,200,238,.65), transparent 70%),
-    radial-gradient(90px 70px at 35% 85%, rgba(244,120,45,.12), transparent 70%),
-    radial-gradient(200px 140px at 48% 45%, rgba(255,255,255,.7), transparent 70%);
-  filter: blur(6px);
-  animation: leaves 18s ease-in-out infinite alternate;
-}
-@keyframes leaves {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(-2.5%, 1.5%) scale(1.04); }
-  100% { transform: translate(2%, -1%) scale(1.02); }
-}
-.hero-inner { max-width: 1072px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
-.greet { font-size: 15px; color: var(--ink-2); height: 24px; margin-bottom: 10px; }
+.greet { font-size: 15px; height: 26px; margin-bottom: 10px; }
 .greet span { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--rose); color: var(--koki); font-weight: 600; transition: opacity .4s ease; }
-.hero-h { font-size: clamp(52px, 8.4vw, 104px); line-height: .95; font-weight: 800; letter-spacing: -2px; color: var(--koki); }
-.hero-sub { font-size: clamp(16px, 1.7vw, 19px); color: var(--ink-2); max-width: 520px; margin-top: 22px; line-height: 1.55; }
+.hero-h { font-size: clamp(50px, 7.4vw, 96px); line-height: .95; font-weight: 800; letter-spacing: -2px; color: var(--koki); }
+.hero-sub { font-size: clamp(16px, 1.6vw, 18.5px); color: var(--ink-2); max-width: 500px; margin-top: 20px; line-height: 1.55; }
+.hero .panel {
+  position: relative; top: auto; margin-top: 26px; min-height: 150px; max-width: 470px;
+  background: rgba(255,251,247,.82); backdrop-filter: blur(6px); border: 1px solid var(--rose);
+  border-left: 4px solid var(--kesari); border-radius: 18px; transition: box-shadow .3s ease;
+}
+.hero .panel:not(.empty) { box-shadow: 0 14px 36px rgba(92,17,66,.10); animation: cardin .45s ease; }
+.hero .panel.empty { justify-content: flex-start; text-align: left; border-left-color: var(--lilac); }
+@keyframes cardin { from { opacity: .3; transform: translateY(6px); } }
 
-.sun { position: relative; margin: 0; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
-.sun-disc {
-  position: absolute; inset: 6%; border-radius: 50%; overflow: hidden;
-  background: var(--akane); box-shadow: 0 0 0 10px rgba(211,0,0,.10), 0 30px 70px rgba(211,0,0,.22);
+.hero-compass { position: relative; }
+.compass-stage { position: relative; margin: 0 -40px 0 -20px; }
+.compass-stage::before {           /* a disc of lace light behind the compass, turning slowly */
+  content: ""; position: absolute; inset: 4% 12%; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, rgba(255,240,210,1) 0%, rgba(255,226,190,.7) 45%, rgba(255,226,190,0) 72%);
+  -webkit-mask: var(--lace) center / 70px 70px repeat; mask: var(--lace) center / 70px 70px repeat;
+  animation: spin 120s linear infinite;
 }
-.sun-disc video { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
-.orbit { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 40s linear infinite; }
-.orbit circle { fill: none; stroke: var(--kesari); stroke-width: 1.2; stroke-dasharray: 2 7; }
+.compass-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.compass-sun {
+  position: absolute; left: 50%; top: 50%; width: 18.8%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px #fff, 0 18px 40px rgba(211,0,0,.25);
+}
+.compass-sun video { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
+.sun-cap { text-align: center; font-size: 13px; color: var(--ink-2); margin-top: -6px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.sun figcaption {
-  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%) rotate(-2deg);
-  background: #fff; color: var(--koki); font-size: 13px; font-weight: 600; white-space: nowrap;
-  padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(92,17,66,.12);
-}
+
+/* compass motion */
+.beam { transform-box: view-box; transform-origin: 490px 410px; animation: sweep 14s linear infinite; mix-blend-mode: multiply; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.ray { stroke: var(--kesari); stroke-width: 2; stroke-linecap: round; opacity: .25; animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .75; } }
+.sun-halo { transform-box: fill-box; transform-origin: center; animation: halo 3.4s ease-in-out infinite; }
+@keyframes halo { 50% { transform: scale(1.06); opacity: .6; } }
+.dot-g { transform-box: view-box; transform-origin: 490px 410px; animation: bloom .9s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes bloom { from { opacity: 0; transform: scale(.25) rotate(-25deg); } }
 
 /* ---------- 2. trio ---------- */
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 10px 0 90px; }
@@ -169,14 +175,6 @@ body.home { background: var(--cream); }
 .inv-card.give li::before { background: var(--akane); }
 .swap { font-size: 34px; color: var(--kesari); font-weight: 800; }
 
-/* ---------- 7. life ---------- */
-.life { margin-bottom: 100px; }
-.life-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 14px; margin-top: 30px; }
-.life-grid figure { margin: 0; }
-.life-grid img, .life-grid video { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 20px; display: block; background: #fff; }
-.life-grid figure:nth-child(odd) { transform: translateY(18px); }
-.life-grid figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
-
 /* ---------- 8. work compass ---------- */
 .work { margin-bottom: 90px; }
 .work .section-note { max-width: 680px; margin-top: 12px; }
@@ -217,14 +215,18 @@ body.home { background: var(--cream); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 30px; }
-  .sun { max-width: 340px; }
+  .hero { grid-template-columns: 1fr; gap: 10px; }
+  .hero-text { display: contents; }
+  .hero-text > * { order: 1; }
+  .hero .panel { order: 3; margin-top: 4px; }
+  .hero-compass { order: 2; margin: 0; }
+  .compass-stage { margin: 0; }
+  .hero .panel { max-width: none; }
   .os-cover { position: static; width: 220px; margin: 24px 0 0; display: block; }
   .rose { grid-template-columns: 1fr 1fr; grid-template-areas: "c c" "n e" "w s"; margin-top: 50px; }
   .rose-lines { display: none; }
   .olo-band { grid-template-columns: 1fr; }
   .olo-media { height: 380px; }
-  .life-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .hero { padding: 16px 16px 50px; }
@@ -240,11 +242,14 @@ body.home { background: var(--cream); }
   .olo-media { height: 320px; }
   .invite-cols { grid-template-columns: 1fr; }
   .swap { text-align: center; transform: rotate(90deg); }
-  .life-grid figure:nth-child(odd) { transform: none; }
   .home nav { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .komorebi::after, .orbit, .core-ring, .stops li.next .stop-dot { animation: none; }
+  .core-ring, .stops li.next .stop-dot, .beam, .ray, .sun-halo, .dot-g, .compass-stage::before, .home header::before { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 @media (max-width: 880px) { .home .panel.empty { min-height: 80px; } }
+.work .quad-lists { margin-top: 22px; }
+
+/* hero compass: keep the other dots visible while one is selected */
+.hero-compass .dot.dim { opacity: .72; }
