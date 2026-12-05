@@ -4,7 +4,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const tip = document.getElementById("tip");
   const legend = document.getElementById("legend");
-  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const dark = { matches: false, addEventListener() {} }; // brand: light only
   const catColor = c => CATEGORIES[c][dark.matches ? "dark" : "light"];
 
   let W = 1030, H = 640;

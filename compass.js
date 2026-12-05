@@ -57,7 +57,7 @@
   }
 
   /* ---- center: Tuba ---- */
-  el("circle", { cx: CX, cy: CY, r: 34, fill: "var(--ink)" });
+  el("circle", { cx: CX, cy: CY, r: 34, fill: "var(--akane)" });
   const ci = el("text", { x: CX, y: CY + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "var(--page)" });
   ci.textContent = "TA";
   const cn = el("text", { x: CX, y: CY + 58, "text-anchor": "middle", class: "center-name" });
@@ -104,6 +104,7 @@
     const [x, y] = pt(deg, R * p.r);
     const g = el("g", {});
     const circle = el("circle", { cx: x, cy: y, r: 9, fill: qColor(p.quadrant), class: "dot" }, g);
+    if (p.core) el("circle", { cx: x, cy: y, r: 16, fill: "none", stroke: qColor(p.quadrant), "stroke-width": 2, class: "core-ring" }, g);
     const hit = el("circle", { cx: x, cy: y, r: 20, class: "dot-hit" }, g);
     const entry = { p, circle };
     dots.push(entry);
@@ -125,6 +126,7 @@
     PROJECTS.filter(p => p.quadrant === q).forEach(p => {
       const li = document.createElement("li");
       li.textContent = p.title;
+      if (p.core) li.classList.add("core");
       const entry = dots.find(d => d.p === p);
       entry.li = li;
       li.addEventListener("click", () => select(p, li));

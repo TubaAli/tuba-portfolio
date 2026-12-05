@@ -1,40 +1,32 @@
 /* ============ TUBA PORTFOLIO — SHARED STYLES ============ */
 :root {
-  --page:        #f9f9f7;
-  --surface:     #fcfcfb;
-  --ink:         #0b0b0b;
-  --ink-2:       #52514e;
-  --muted:       #898781;
-  --hairline:    #e1e0d9;
-  --baseline:    #c3c2b7;
-  --ring:        rgba(11,11,11,0.10);
-  --q-science:     #2a78d6;
-  --q-engineering: #1baf7a;
-  --q-design:      #eda100;
-  --q-art:         #008300;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page:      #0d0d0d;
-    --surface:   #1a1a19;
-    --ink:       #ffffff;
-    --ink-2:     #c3c2b7;
-    --muted:     #898781;
-    --hairline:  #2c2c2a;
-    --baseline:  #383835;
-    --ring:      rgba(255,255,255,0.10);
-    --q-science:     #3987e5;
-    --q-engineering: #199e70;
-    --q-design:      #c98500;
-    --q-art:         #008300;
-  }
+  /* Tekna brand — "light through structure". ~75% light, 25% strong. No dark mode. */
+  --cream:   #FBF3EC;  /* Petal Cream */
+  --lilac:   #DDC8EE;  /* Fuji Lilac 藤 */
+  --rose:    #EBC2D8;  /* Rose */
+  --kesari:  #F4782D;  /* saffron — shapes & big type only */
+  --akane:   #D30000;  /* headlines, buttons, the sun */
+  --koki:    #5C1142;  /* Koki-murasaki — text, replaces black */
+  --page:        #FBF3EC;
+  --surface:     #FFFBF7;
+  --ink:         #5C1142;
+  --ink-2:       #7B3F66;
+  --muted:       #9C7690;
+  --hairline:    #EFE0E6;
+  --baseline:    #DCC6DF;
+  --ring:        rgba(92,17,66,0.12);
+  --q-science:     #8A5CC4;
+  --q-engineering: #F4782D;
+  --q-design:      #D0609A;
+  --q-art:         #D30000;
+  color-scheme: light;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   background: var(--page);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
   line-height: 1.5;
 }
 a { color: inherit; }
@@ -131,7 +123,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 12px 24px 80px; }
   position: fixed; z-index: 10; max-width: 280px; pointer-events: none;
   background: var(--surface); color: var(--ink);
   border: 1px solid var(--baseline); border-radius: 10px;
-  padding: 10px 12px; font-size: 12.5px; box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  padding: 10px 12px; font-size: 12.5px; box-shadow: 0 6px 24px rgba(92,17,66,0.12);
   opacity: 0; transition: opacity 0.1s ease;
 }
 #tip strong { display: block; font-size: 13px; }
@@ -168,7 +160,7 @@ footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; color: var(--m
   --sold: #d43a2f;
   --wash: rgba(11,11,11,0.04);
 }
-@media (prefers-color-scheme: dark) {
+@media not all {
   :root {
     --lantern: #f0876b;
     --lantern-glow: #f2b24e;
@@ -273,7 +265,7 @@ footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; color: var(--m
     linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,0.35) 42%, transparent 48%),
     var(--page);
 }
-@media (prefers-color-scheme: dark) {
+@media not all {
   .static-col {
     background:
       linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,0.06) 42%, transparent 48%),
