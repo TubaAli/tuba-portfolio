@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuba Ali — Olo, the dancing robot</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .olo-hero { position: relative; border-radius: 18px; overflow: hidden; background: #111; aspect-ratio: 16/9; margin-top: 8px; }
+  .olo-hero video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .olo-hero .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 28px 22px;
+    background: linear-gradient(transparent, rgba(0,0,0,.72)); color: #fff; }
+  .olo-hero h2 { font-size: clamp(26px, 5vw, 46px); line-height: 1.05; letter-spacing: -.5px; }
+  .olo-hero p { font-size: clamp(13px, 1.6vw, 16px); opacity: .9; margin-top: 6px; max-width: 560px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
+  .stat { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 14px; text-align: center; }
+  .stat b { display: block; font-size: 28px; line-height: 1; }
+  .stat span { font-size: 12.5px; color: var(--ink-2); }
+  .media { border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--hairline); margin: 0; }
+  .media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media figcaption { font-size: 13px; color: var(--ink-2); padding: 8px 12px 10px; }
+  .meet { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
+  .meet .tall { aspect-ratio: 9/16; }
+  .meet .stack { display: grid; gap: 12px; grid-template-rows: 1fr 1fr; }
+  .meet .stack .media video, .meet .stack .media img { aspect-ratio: 16/9; height: auto; }
+  .do { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .do div { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 10px; text-align: center; font-size: 13px; color: var(--ink-2); }
+  .do div b { display: block; font-size: 26px; margin-bottom: 4px; }
+  .do div strong { color: var(--ink); display: block; }
+  .journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .journey .media video, .journey .media img { aspect-ratio: 1; height: auto; }
+  .journey .wide { grid-column: span 2; }
+  .journey .wide video, .journey .wide img { aspect-ratio: 2/1; }
+  .step { font-weight: 700; color: var(--ink); margin-right: 4px; }
+  .olo-links a { display: inline-block; margin: 4px 10px 4px 0; padding: 8px 16px; border: 1px solid var(--baseline); border-radius: 999px; text-decoration: none; font-size: 14px; }
+  .olo-links a:hover { background: var(--surface); }
+  @media (max-width: 760px) {
+    .olo-hero { aspect-ratio: 4/3; }
+    .meet { grid-template-columns: 1fr; }
+    .meet .tall { aspect-ratio: 4/5; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .do { grid-template-columns: repeat(2, 1fr); }
+    .journey { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Tuba Ali</h1>
+    <p>Olo — a robot built to match my dance energy</p>
+  </div>
+  <nav>
+    <a href="index.html">Compass</a>
+    <a href="sprint.html">AI Sprint</a>
+    <a href="network.html">Network</a>
+    <a href="olo.html" class="active">Olo</a>
+  </nav>
+</header>
+
+<main>
+  <div class="olo-hero">
+    <video src="olo/coding.mp4" poster="olo/coding.jpg" autoplay muted loop playsinline></video>
+    <div class="cap">
+      <h2>Coding Olo</h2>
+      <p>I love dancing but I'm always the last one on the dance floor — so I built a robot that keeps up with me.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>6</b><span>legs</span></div>
+    <div class="stat"><b>12</b><span>servos</span></div>
+    <div class="stat"><b>3</b><span>body segments</span></div>
+    <div class="stat"><b>4</b><span>senses: touch · lift · sound · voice</span></div>
+  </div>
+
+  <h2 class="page-h2">Meet Olo</h2>
+  <div class="meet">
+    <figure class="media tall">
+      <video data-src="olo/dance-final.mp4" poster="olo/dance-final.jpg" muted loop playsinline></video>
+    </figure>
+    <div class="stack">
+      <figure class="media"><video data-src="olo/party.mp4" poster="olo/party.jpg" muted loop playsinline></video></figure>
+      <figure class="media"><video data-src="olo/six-legs.mp4" poster="olo/six-legs.jpg" muted loop playsinline></video></figure>
+    </div>
+  </div>
+
+  <h2 class="page-h2">What it does</h2>
+  <div class="do">
+    <div><b>🤚</b><strong>Pat</strong>happy face + dance</div>
+    <div><b>💗</b><strong>Tap tap</strong>heart eyes</div>
+    <div><b>😱</b><strong>Pick up</strong>panic, legs kick</div>
+    <div><b>👏</b><strong>Clap</strong>full routine</div>
+    <div><b>🗣️</b><strong>"Dance!"</strong>voice commands</div>
+  </div>
+
+  <h2 class="page-h2">How it came alive</h2>
+  <div class="journey">
+    <figure class="media"><img src="olo/sketch.jpg" alt="Sketch" loading="lazy"><figcaption><span class="step">1</span>Sketch</figcaption></figure>
+    <figure class="media"><img src="olo/printing.jpg" alt="3D printing" loading="lazy"><figcaption><span class="step">2</span>3D printing</figcaption></figure>
+    <figure class="media"><img src="olo/sphere.jpg" alt="Sphere head" loading="lazy"><figcaption><span class="step">3</span>Sphere head</figcaption></figure>
+    <figure class="media"><video data-src="olo/glow-head.mp4" muted loop playsinline></video><figcaption><span class="step">4</span>Glow dome</figcaption></figure>
+    <figure class="media"><img src="olo/hub.jpg" alt="Servo hub" loading="lazy"><figcaption><span class="step">5</span>Servo hub</figcaption></figure>
+    <figure class="media"><img src="olo/servos.jpg" alt="Servos" loading="lazy"><figcaption><span class="step">6</span>Servos</figcaption></figure>
+    <figure class="media"><img src="olo/first-face.jpg" alt="First face" loading="lazy"><figcaption><span class="step">7</span>First face</figcaption></figure>
+    <figure class="media"><video data-src="olo/alive.mp4" muted loop playsinline></video><figcaption><span class="step">8</span>It's alive</figcaption></figure>
+    <figure class="media wide"><video data-src="olo/tape.mp4" muted loop playsinline></video><figcaption><span class="step">9</span>Two frames taped together — testing a centipede body</figcaption></figure>
+    <figure class="media"><img src="olo/centipede.jpg" alt="Centipede" loading="lazy"><figcaption><span class="step">10</span>Centipede idea</figcaption></figure>
+    <figure class="media"><img src="olo/hinge.jpg" alt="Hinge" loading="lazy"><figcaption><span class="step">11</span>Hinge</figcaption></figure>
+    <figure class="media"><img src="olo/touch.jpg" alt="Touch disc" loading="lazy"><figcaption><span class="step">12</span>Touch disc</figcaption></figure>
+    <figure class="media"><img src="olo/tof.jpg" alt="ToF sensor" loading="lazy"><figcaption><span class="step">13</span>Pick-me-up sensor</figcaption></figure>
+    <figure class="media"><img src="olo/mic.jpg" alt="Microphone" loading="lazy"><figcaption><span class="step">14</span>Microphone</figcaption></figure>
+    <figure class="media"><video data-src="olo/walk.mp4" muted loop playsinline></video><figcaption><span class="step">15</span>First walk</figcaption></figure>
+    <figure class="media wide"><img src="olo/olo-final.jpg" alt="Olo, final" loading="lazy"><figcaption><span class="step">16</span>Six legs, lace skirt, party hat</figcaption></figure>
+    <figure class="media wide"><img src="olo/olo-real.jpg" alt="Olo" loading="lazy"><figcaption><span class="step">17</span>Olo</figcaption></figure>
+  </div>
+
+  <h2 class="page-h2">Built with</h2>
+  <p class="section-note">ESP32-S3 · PCA9685 servo hub · OLED face · ToF sensor · microphone · 3D-printed body · firmware in C++ with Claude Code. APS-II, SDS · Chiba Institute of Technology, Oct–Dec 2026.</p>
+  <p class="olo-links">
+    <a href="https://tubaali.github.io/olo/" target="_blank" rel="noopener">▶ Olo's story site</a>
+  </p>
+</main>
+
+<footer>Olo — APS-II Sesame robot project, School of Design and Science, Chiba Institute of Technology.</footer>
+
+<script>
+  // Load and play gallery videos only while they're on screen.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    else if (v.src) v.pause();
+  }), { rootMargin: "200px" });
+  document.querySelectorAll("video[data-src]").forEach(v => io.observe(v));
+</script>
+</body>
+</html>

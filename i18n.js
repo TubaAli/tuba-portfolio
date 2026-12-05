@@ -12,7 +12,7 @@
   const JA = {
     page: {
       tagline: "アンチ・ディシプリナリーなプロダクトリーダー · AIエージェント · 東京 — 「創造性のクレブス・サイクル」上にマッピング",
-      navCompass: "コンパス", navSprint: "AIスプリント", navNetwork: "ネットワーク", navResume: "履歴書 ↓", navIdeology: "思想",
+      navCompass: "コンパス", navSprint: "AIスプリント", navNetwork: "ネットワーク", navResume: "履歴書 ↓", navOlo: "Olo", navIdeology: "思想",
       intro: `楽天ペイメントのシニアプロダクトマネージャーとして、5,000万人以上が使うプラットフォーム向けにAIエージェントを作っています。日本の特許7件、MITのシステム思考修了証を持ち、日本初のAIネイティブな大学院であるSDSで修士課程に在籍中です。私の仕事はずっと一つの分野に収まらないので、SDSで実践している分野横断の地図<a href="https://sds.chibatech.dev/research/" target="_blank" rel="noopener">創造性のクレブス・サイクル</a>の上に並べました。点にカーソルを合わせるか、タップしてください。`,
       selectDot: "プロジェクトの点を選ぶと<br>詳細が表示されます。",
       hExperience: "職歴",
@@ -92,6 +92,10 @@
         title: "VISTORA — AI手話翻訳",
         org: "JITTN",
         blurb: "6歳未満の子ども向けのAI手話翻訳システムを立ち上げ。知覚、表現、インクルージョンのためのテクノロジー。" },
+      "Olo — a dancing robot": {
+        title: "Olo — 踊るロボット",
+        org: "APS-II · SDS · 千葉工業大学",
+        blurb: "自分のダンスのテンションに合わせて踊るために、設計・3Dプリント・配線・プログラミングした6本脚・12サーボのムカデ型ロボット。なでると踊り、持ち上げるとあわて、拍手するとルーティンを披露します。" },
       "Live-Tech Highway": {
         title: "Live-Tech Highway",
         org: "JITTN · Salzburg Global",
