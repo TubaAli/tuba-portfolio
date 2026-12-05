@@ -12,7 +12,7 @@
   const JA = {
     page: {
       tagline: "アンチ・ディシプリナリーなプロダクトリーダー · AIエージェント · 東京 — 「創造性のクレブス・サイクル」上にマッピング",
-      navCompass: "コンパス", navSprint: "AIスプリント", navNetwork: "ネットワーク", navIdeology: "思想",
+      navCompass: "コンパス", navSprint: "AIスプリント", navNetwork: "ネットワーク", navResume: "履歴書 ↓", navIdeology: "思想",
       intro: `楽天ペイメントのシニアプロダクトマネージャーとして、5,000万人以上が使うプラットフォーム向けにAIエージェントを作っています。日本の特許7件、MITのシステム思考修了証を持ち、日本初のAIネイティブな大学院であるSDSで修士課程に在籍中です。私の仕事はずっと一つの分野に収まらないので、SDSで実践している分野横断の地図<a href="https://sds.chibatech.dev/research/" target="_blank" rel="noopener">創造性のクレブス・サイクル</a>の上に並べました。点にカーソルを合わせるか、タップしてください。`,
       selectDot: "プロジェクトの点を選ぶと<br>詳細が表示されます。",
       hExperience: "職歴",
