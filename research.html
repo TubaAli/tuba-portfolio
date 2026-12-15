@@ -141,6 +141,24 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 .end .row a:hover { color: var(--akane); }
 .end .fine { margin-top: 90px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); }
 
+
+/* path */
+.path { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+.path li { padding: 26px 22px 8px 0; position: relative; }
+.path li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+.path li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--akane); }
+.path li + li::before { left: 22px; background: var(--koki); opacity: .35; }
+.path .when { color: var(--muted); display: block; }
+.path h3 { margin-top: 10px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.path p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.path .links { margin-top: 14px; gap: 6px 16px; }
+.komorebi { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.45; letter-spacing: -.01em; max-width: 880px; margin: -16px 0 64px 240px; }
+.komorebi em { font-family: var(--serif); font-size: 1.15em; color: var(--koki); }
+.end .invite { margin-top: 28px; max-width: 560px; color: var(--ink-2); font-size: 18px; }
+@media (max-width: 1000px) { .path { grid-template-columns: 1fr 1fr; } .path li, .path li + li { padding: 24px 20px 20px 0; border-left: 0; border-bottom: 1px solid var(--line); } .path li::before, .path li + li::before { left: 0; } }
+@media (max-width: 900px) { .komorebi { margin: 0 0 44px; } }
+@media (max-width: 560px) { .path { grid-template-columns: 1fr; } }
+
 /* reveal */
 .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
 .js .rv.in { opacity: 1; transform: none; }
@@ -173,8 +191,8 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   <div class="wrap">
     <a class="mark" href="#">Tuba Ali<span>.</span></a>
     <nav>
-      <a href="#questions" class="hide-s">Questions</a>
       <a href="#research">Research</a>
+      <a href="#path" class="hide-s">Path</a>
       <a href="#making">Making</a>
       <a href="index.html" class="hide-xs">Home</a>
       <a href="Tuba-Ali-Research-CV.pdf" class="cv">CV ↓</a>
@@ -187,19 +205,47 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   <div class="wrap">
     <p class="mono kicker">Tuba Ali · Design and Science, Chiba Institute of Technology · Tokyo</p>
     <h1>A builder<br><em>doing research.</em></h1>
-    <p class="lede">I spent seven years building payment and AI products in Japan. Now I study <b>how AI decides who and what matters</b>, and whether an AI agent can speak for those who are not in the room. I learn a new field by building in it.</p>
+    <p class="lede">Seven years building payment and AI products in Japan, at Uniqlo and Rakuten. This year I joined the first class of five in ChibaTech's Design and Science master's, to ask <b>who decides what AI measures, and what that does to people</b>.</p>
   </div>
   <span class="mono scroll">Scroll</span>
 </section>
 
-<section class="block" id="questions">
+<section class="block" id="research">
   <div class="wrap">
-    <div class="head rv"><span class="mono num">01</span><h2>Three questions <em>I keep coming back to</em></h2></div>
-    <ol class="qs">
-      <li class="rv"><span class="mono tag">Q1 · Values</span><p>When language models choose what to protect, whose reasons do they follow?<br><a href="#who-counts">Who Counts and What Matters →</a></p></li>
-      <li class="rv"><span class="mono tag">Q2 · Agents</span><p>Can an AI agent fairly represent those left out of a deal, and can it be fooled or taken over?<br><a href="#proxies">Proxies for Absent Stakeholders →</a></p></li>
-      <li class="rv"><span class="mono tag">Q3 · Senses</span><p>How should a machine sense people, through touch, voice and smell, and respond?<br><a href="#olo">Olo →</a></p></li>
-    </ol>
+    <div class="head rv"><span class="mono num">01</span><h2>Research</h2></div>
+
+    <article class="entry rv" id="who-counts">
+      <div class="side"><span class="mono">2026</span><span class="mono state">Paper under review</span></div>
+      <div>
+        <h3>Who Counts and What Matters to AI When It Decides for Us?</h3>
+        <p class="who">Tuba Ali, Joe Austerweil</p>
+        <p class="body">Do AI models care about the same things people do? We measured four parts of care: sentience, agency, empathy and protectiveness. We built 42 entities, from animals and plants to sacred places, rivers with legal rights and invented creatures, so that each reason to protect something is present in some and missing in matched others. Ten language models chose between pairs in six everyday decisions.</p>
+        <p class="body">The models recognize which beings can feel, but they protect mostly by legal status and future potential, and legal status mostly stands in for being human. Their rankings still match people's on an independent human dataset. Now I'm comparing the reasons models give with the reasons people give.</p>
+        <div class="stats">
+          <div><b>10</b><span class="mono">models</span></div>
+          <div><b>42</b><span class="mono">entities</span></div>
+          <div><b>482,160</b><span class="mono">answers</span></div>
+          <div><b>.61–.88</b><span class="mono">ρ with people</span></div>
+        </div>
+        <div class="links"><a href="https://tuba-sds.github.io/Final-APS/APS_Presentation_v2.html">Slides from the first study →</a></div>
+      </div>
+    </article>
+
+    <article class="entry rv" id="proxies">
+      <div class="side"><span class="mono">2026 – now</span><span class="mono state">Master's thesis</span></div>
+      <div>
+        <h3>Proxies for Absent Stakeholders in Agentic Economies</h3>
+        <p class="who">Advisor Ira Winder</p>
+        <p class="body">AI agents are starting to buy, lend and negotiate for people. Those deals touch things that can't speak for themselves. In simulation, I'm testing whether a proxy agent can give them a seat, whether deals get better for everyone, whether people feel the proxy sees things the way they do, and how easily it can be fooled or captured.</p>
+        <div class="links"><a href="https://tubaali.github.io/master-thesis/master-thesis.html">Thesis direction →</a><a href="https://tubaali.github.io/master-thesis/research-map.html">Research map →</a></div>
+      </div>
+    </article>
+
+    <div class="small-list rv">
+      <div class="row"><span class="mono">2026 · Coursework</span><div><b>Fairness across traditions</b><p>A working definition of fairness, how Asian and Western ethics differ on it, and how countries approach AI safety. <a href="https://tuba-sds.github.io/fairness-across-traditions/">Notebook</a></p></div></div>
+      <div class="row"><span class="mono">2019 · Paper</span><div><b>Peer-reviewed paper at ICACM 2019</b><p>Delhi Technological University. Published as a chapter in the Springer book <i>Advances in Computing and Intelligent Systems</i>.</p></div></div>
+      <div class="row"><span class="mono">2019 · Winner</span><div><b>Rog Alert, Smart India Hackathon</b><p>A machine learning app to report, track and predict disease outbreaks.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -218,42 +264,16 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   </div>
 </section>
 
-<section class="block" id="research">
+<section class="block" id="path">
   <div class="wrap">
-    <div class="head rv"><span class="mono num">02</span><h2>Research</h2></div>
-
-    <article class="entry rv" id="who-counts">
-      <div class="side"><span class="mono">2026 · Q1</span><span class="mono state">Under review, FAccT 2027</span></div>
-      <div>
-        <h3>Who Counts and What Matters to AI When It Decides for Us?</h3>
-        <p class="who">Tuba Ali, Joe Austerweil</p>
-        <p class="body">We built 42 entities so that each reason people use to protect something (it can feel, it is a legal person, it has a future, it is sacred, it is pleasant) is present in some and missing in matched others, including invented entities that models can only know from a short description. Ten open and closed language models chose between pairs: which one can feel more, deserves more empathy, and should be protected, in six everyday decisions.</p>
-        <p class="body">The models judged feeling well, but what they protected followed legal personhood and future potential, and legal personhood mostly stood in for being human. Their rankings still matched people's on an independent human dataset.</p>
-        <div class="stats">
-          <div><b>10</b><span class="mono">models</span></div>
-          <div><b>42</b><span class="mono">entities</span></div>
-          <div><b>482,160</b><span class="mono">answers</span></div>
-          <div><b>.61–.88</b><span class="mono">ρ with people</span></div>
-        </div>
-        <div class="links"><a href="https://tuba-sds.github.io/Final-APS/APS_Presentation_v2.html">Slides from the first study →</a></div>
-      </div>
-    </article>
-
-    <article class="entry rv" id="proxies">
-      <div class="side"><span class="mono">2026 – now · Q2</span><span class="mono state">Master's thesis</span></div>
-      <div>
-        <h3>Proxies for Absent Stakeholders in Agentic Economies</h3>
-        <p class="who">Advisor Ira Winder · Committee Catharina Maracke, Joi Ito</p>
-        <p class="body">AI agents are starting to buy, lend and negotiate for people. Those trade-offs touch things that can't speak for themselves. I'm testing in simulation whether a proxy agent can give them a seat, whether deals get better for everyone, whether people feel the proxy sees things the way they do, and how easily it can be deceived or captured. It grew out of a speculative design project on how we measure dog intelligence.</p>
-        <div class="links"><a href="https://tubaali.github.io/master-thesis/master-thesis.html">Thesis direction →</a><a href="https://tubaali.github.io/master-thesis/research-map.html">Research map →</a></div>
-      </div>
-    </article>
-
-    <div class="small-list rv">
-      <div class="row"><span class="mono">2026 · Coursework</span><div><b>Fairness across traditions</b><p>A working definition of fairness, how Asian and Western ethics differ on it, and how countries approach AI safety. <a href="https://tuba-sds.github.io/fairness-across-traditions/">Notebook</a></p></div></div>
-      <div class="row"><span class="mono">2019 · Paper</span><div><b>Peer-reviewed paper at ICACM 2019</b><p>Delhi Technological University. Published as a chapter in the Springer book <i>Advances in Computing and Intelligent Systems</i>.</p></div></div>
-      <div class="row"><span class="mono">2019 · Winner</span><div><b>Rog Alert, Smart India Hackathon</b><p>A machine learning app to report, track and predict disease outbreaks.</p></div></div>
-    </div>
+    <div class="head rv"><span class="mono num">02</span><h2>How the question <em>formed</em></h2></div>
+    <ol class="path">
+      <li class="rv"><span class="mono when">Speculative design</span><h3>A dog ranked last</h3><p>I set out to design a dog breed with beauty and brains. The Afghan hound ranked last in a well-known ranking of dog intelligence, one built mostly on obedience. Who defines intelligence, and whose interests does the measure serve?</p></li>
+      <li class="rv"><span class="mono when">Antidisciplinary studio</span><h3>Agents rewarded only to survive</h3><p>In a fishing-village simulation, many agents shared one fishing ground. I rewarded my fisher for survival, and the agents could not work together or trust each other. They became what I rewarded.</p><div class="links"><a href="https://tuba-sds.github.io/mp1-deck/">Bayesian fishing →</a><a href="https://tuba-sds.github.io/mp2-deck/">Explore or exploit →</a></div></li>
+      <li class="rv"><span class="mono when">With Joe Austerweil</span><h3>What AI treats as mattering</h3><p>So I asked what models already value. They can tell who feels, but protect by legal status.</p><div class="links"><a href="#who-counts">The care study ↑</a></div></li>
+      <li class="rv"><span class="mono when">Thesis</span><h3>Who speaks for those not in the deal</h3><p>When agents trade for us, someone is always missing from the table. Can an agent hold their seat?</p><div class="links"><a href="#proxies">The thesis ↑</a></div></li>
+      <li class="rv"><span class="mono when">At work</span><h3>Agents that act for real users</h3><p>At Rakuten I build AI agents for personal finance. What an agent is told to pay attention to shapes how people handle their money, often without them noticing.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -268,16 +288,16 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
           <a class="pic" href="https://tubaali.github.io/olo/"><img src="olo/six-legs.jpg" alt="Olo's six legs and servos" loading="lazy"></a>
         </div>
         <div>
-          <div class="meta mono"><span>2026</span><span class="q">Q3</span><span>First hardware</span></div>
+          <div class="meta mono"><span>2026</span><span>First hardware</span></div>
           <h3>Olo, a robot that dances with you</h3>
-          <p>A six-legged, 12-servo robot I printed, wired and coded on an ESP32. Pat it and it dances, pick it up and it panics, clap and it runs its routine. Next it gets a gas-sensor nose, to pick Spotify music by smell. A MuJoCo simulator runs on desktop and in the browser from the same robot file, so I can test moves before the real robot.</p>
+          <p>A six-legged, 12-servo robot I printed, wired and coded on an ESP32 in two months. A gentle pat and it dances, hold it too high and it panics. Next it gets a gas-sensor nose, to pick music by smell. A MuJoCo simulator runs on desktop and in the browser from the same robot file, so I can test moves before the real robot.</p>
           <div class="links"><a href="https://tubaali.github.io/olo/">Site and videos →</a><a href="https://github.com/TubaAli/olo">GitHub →</a><a href="https://github.com/TubaAli/sim2real">sim2real →</a></div>
         </div>
       </article>
 
       <article class="work rv">
         <a class="pic" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html"><img src="research/orbit-accord.jpg" alt="Orbit Accord, opening scene of the game" loading="lazy"></a>
-        <div class="meta mono"><span>2026</span><span class="q">Q2</span><span>Hackathon</span></div>
+        <div class="meta mono"><span>2026</span><span>Hackathon</span></div>
         <h3>Orbit Accord</h3>
         <p>A browser game where you lead one of nine middle powers, like Japan or Korea, and try to pass an AI safety rule by June 2027. Countries react using a sourced dataset of 2025 to 2026 foreign policy. In playtests the rule only passed when countries holding chips, memory and other key parts teamed up.</p>
         <div class="links"><a href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html">Play it →</a><a href="https://github.com/TubaAli/middle-powers-hackathon/blob/main/data/geopolitics.json">Dataset →</a></div>
@@ -295,13 +315,25 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   </div>
 </section>
 
+<section class="block" id="next">
+  <div class="wrap">
+    <div class="head rv"><span class="mono num">04</span><h2>What I want <em>to work on next</em></h2></div>
+    <ol class="qs">
+      <li class="rv"><span class="mono tag">Twins</span><p>An AI twin is an agent that acts as you. If its sense of care differs from mine, does mine slowly drift toward it? Would I notice, and would I choose it?</p></li>
+      <li class="rv"><span class="mono tag">Hidden rules</span><p>Which rules inside everyday agents let people and companies both do well, and how can a community question those rules while they can still change?</p></li>
+      <li class="rv"><span class="mono tag">Senses</span><p>Can touch, sound and smell change how people bond with an AI agent? Olo is where I'll test it.<br><a href="#olo">Olo ↑</a></p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="block">
   <div class="wrap">
-    <div class="head rv"><span class="mono num">04</span><h2>Before and around <em>the research</em></h2></div>
+    <div class="head rv"><span class="mono num">05</span><h2>Around <em>the research</em></h2></div>
+    <p class="komorebi rv"><em>Komorebi</em> is sunlight through leaves. A mentor I met as a Nippon Foundation and Salzburg Global Fellow helped me find it as the word for what I value. India and Japan are my two homes, Japanese is my fourth language, and some friends from the fellowship now help with my research.</p>
     <div class="also rv">
       <div>
         <h4 class="mono">Work</h4>
-        <div class="it"><b>Rakuten Payment, 2023 – now</b><span>Senior Product Manager, AI. I built the first prototype of our support AI agent in Claude Code. It now handles about 7,500 chats a day. <a href="patents.html">10 granted Japanese patents</a>.</span></div>
+        <div class="it"><b>Rakuten Payment, 2023 – now</b><span>Senior Product Manager, AI. I built the first prototype of our support AI agent. It now handles about 7,500 chats a day. Now building AI agents for personal finance. <a href="patents.html">10 granted Japanese patents</a>.</span></div>
         <div class="it"><b>Fast Retailing (Uniqlo), 2019 – 2022</b><span>Product Manager, login and risk detection across 10+ teams.</span></div>
       </div>
       <div>
@@ -312,7 +344,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
       </div>
       <div>
         <h4 class="mono">Education</h4>
-        <div class="it"><b>Master's, Design and Science</b><span>SDS, Chiba Institute of Technology, 2026 – now.</span></div>
+        <div class="it"><b>Master's, Design and Science</b><span>SDS, Chiba Institute of Technology, 2026 – now. First class of five.</span></div>
         <div class="it"><b>B.Tech, Software Engineering</b><span>Delhi Technological University, 2019.</span></div>
       </div>
     </div>
@@ -322,8 +354,9 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 <section class="end" id="contact">
   <canvas id="komorebi2" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="mono lab">05 · Contact</p>
+    <p class="mono lab">06 · Contact</p>
     <h2><a href="mailto:tuba.ali1998@gmail.com">Write to me,<br><em>I reply.</em></a></h2>
+    <p class="invite">If you work on agents, care, or how AI gets measured, I would like to hear from you.</p>
     <div class="row">
       <a href="mailto:tuba.ali1998@gmail.com">tuba.ali1998@gmail.com</a>
       <a href="https://github.com/TubaAli">GitHub</a>
