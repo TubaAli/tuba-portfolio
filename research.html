@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuba Ali · Research</title>
+<meta name="description" content="Tuba Ali's research on how AI decides who and what matters, and the things she makes to learn new fields.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .intro { max-width: 720px; margin: 18px 0 8px; }
+  .intro p { font-size: 17px; line-height: 1.6; color: var(--ink); margin-bottom: 12px; }
+  .intro p.small { font-size: 14.5px; color: var(--ink-2); }
+  .questions { list-style: none; margin: 18px 0 8px; max-width: 720px; }
+  .questions li { position: relative; padding: 10px 0 10px 28px; border-top: 1px solid var(--hairline); font-size: 15.5px; }
+  .questions li:last-child { border-bottom: 1px solid var(--hairline); }
+  .questions li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--akane); }
+  .page-h2 { margin-top: 44px; }
+  .row-item .what { max-width: 760px; }
+  .row-item .note { font-size: 14px; line-height: 1.55; }
+  .row-item .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .r-links { margin-top: 6px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .r-links a { color: var(--akane); text-decoration: none; }
+  .r-links a:hover { text-decoration: underline; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .3px; color: var(--koki); background: var(--lilac); border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: 2px; }
+  .with-img { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 20px; align-items: start; }
+  .with-img img { width: 100%; border-radius: 10px; border: 1px solid var(--hairline); display: block; }
+  @media (max-width: 640px) { .with-img { grid-template-columns: 1fr; } .with-img img { max-width: 260px; } }
+  nav { flex-wrap: wrap; } nav a { white-space: nowrap; }
+  @media (max-width: 480px) { nav a { padding: 6px 10px; } }
+  .contact-line { margin-top: 40px; font-size: 14px; color: var(--ink-2); }
+  .contact-line a { color: var(--akane); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Tuba Ali</h1>
+    <p>Research · SDS, Chiba Institute of Technology · Tokyo</p>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="research.html" class="active">Research</a>
+    <a href="https://tubaali.github.io/olo/">Olo</a>
+    <a href="patents.html">Patents</a>
+    <a href="Tuba-Ali-Research-CV.pdf">CV ↓</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="intro">
+  <p>I'm a Master's student at the Graduate School of Design and Science (SDS), Chiba Institute of Technology. I study how AI decides who and what matters, and whether AI agents can speak for those who are not in the room when a decision is made.</p>
+  <p class="small">Before research I spent seven years building payment and AI products in Japan, at Uniqlo and Rakuten. I still work at Rakuten on AI agents. I learn a new field by building in it, so alongside the research I make things, like a robot that dances with you.</p>
+</section>
+
+<ul class="questions">
+  <li>When language models choose what to protect, whose reasons do they follow?</li>
+  <li>Can an AI agent fairly represent those left out of a deal, and can it be fooled or taken over?</li>
+  <li>How should a machine sense people, through touch, voice and smell, and respond?</li>
+</ul>
+
+<h2 class="page-h2">Research</h2>
+<div class="rows">
+
+  <div class="row-item">
+    <div class="when">2026<br>Submitted to FAccT 2027</div>
+    <div class="what">
+      <strong>Who Counts and What Matters to AI When It Decides for Us?</strong><span class="org">· with Joe Austerweil</span>
+      <div class="note">We built 42 entities so that each reason people use to protect something (it can feel, it is a legal person, it has a future, it is sacred, it is pleasant) is present in some and missing in matched others, including invented entities that models can only know from a short description. Ten open and closed language models each made 48,216 choices between pairs: which one can feel more, deserves more empathy, and should be protected, in six everyday decisions. The models judged feeling well, but what they protected followed legal personhood and future potential, and legal personhood mostly stood in for being human. Their rankings still followed people's on an independent human dataset (ρ = .61 to .88).</div>
+      <div class="meta">Bradley-Terry and hierarchical models · Llama, Qwen, Gemma, DeepSeek, Claude, GPT, Gemini · 482,160 answers. Paper under review.</div>
+      <div class="r-links"><a href="https://tuba-sds.github.io/Final-APS/APS_Presentation_v2.html">Slides from the first study, AI vs Human Care →</a></div>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">2026 – now<br>Master's thesis</div>
+    <div class="what">
+      <strong>Proxies for Absent Stakeholders in Agentic Economies</strong><span class="org">· advisor Ira Winder · committee Catharina Maracke, Joi Ito</span>
+      <div class="note">AI agents are starting to buy, lend and negotiate for people. Those trade-offs touch things that can't speak for themselves. I'm testing in simulation whether a proxy agent can give them a seat, whether deals get better for everyone, whether people feel the proxy sees things the way they do, and how easily it can be deceived or captured. It grew out of a speculative design project on how we measure dog intelligence.</div>
+      <div class="r-links"><a href="https://tubaali.github.io/master-thesis/master-thesis.html">Thesis direction →</a><a href="https://tubaali.github.io/master-thesis/research-map.html">Research map →</a></div>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">2026<br>Coursework</div>
+    <div class="what">
+      <strong>Fairness across traditions</strong><span class="org">· Law, Governance, Technology and Values, SDS</span>
+      <div class="note">A working definition of fairness, how Asian and Western ethics differ on it, and how countries approach AI safety.</div>
+      <div class="r-links"><a href="https://tuba-sds.github.io/fairness-across-traditions/">Course notebook →</a></div>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">2019<br>Publication</div>
+    <div class="what">
+      <strong>Peer-reviewed paper at ICACM 2019</strong><span class="org">· Delhi Technological University</span>
+      <div class="note">Published as a chapter in the Springer book <i>Advances in Computing and Intelligent Systems</i>.</div>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">2019<br>Winner</div>
+    <div class="what">
+      <strong>Rog Alert</strong><span class="org">· Smart India Hackathon</span>
+      <div class="note">A machine learning app to report, track and predict disease outbreaks. Won India's largest hackathon.</div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="page-h2">Making</h2>
+<div class="rows">
+
+  <div class="row-item">
+    <div class="when">2026<br>APS II, SDS</div>
+    <div class="what with-img">
+      <div>
+        <strong>Olo, a robot that dances with you</strong><span class="tag">first hardware</span>
+        <div class="note">A six-legged, 12-servo robot I printed, wired and coded on an ESP32. Pat it and it dances, pick it up and it panics, clap and it runs its routine. I'm now giving it a gas-sensor nose so it can pick Spotify music by smell. I'm also building a MuJoCo simulator for it that runs on desktop and in the browser from the same robot file, to test moves before the real robot.</div>
+        <div class="r-links"><a href="https://tubaali.github.io/olo/">Olo's site and videos →</a><a href="https://github.com/TubaAli/olo">GitHub →</a><a href="https://github.com/TubaAli/sim2real">sim2real →</a></div>
+      </div>
+      <a href="https://tubaali.github.io/olo/"><img src="olo/olo-final.jpg" alt="Olo, a small six-legged robot"></a>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">Fall 2026<br>Henkaku Center</div>
+    <div class="what">
+      <strong>Stay Local and weekly builds from Akita</strong>
+      <div class="note">After talking to 10 small businesses in Yokote, Akita, I shipped one build a week, each with one question, a test and a kill signal. My final project, Stay Local, is a 3D walk back through the ryokans, stays and craft shops you visited, where you can buy from them again. No shop or shopper has tried it yet.</div>
+      <div class="r-links"><a href="https://tuba.chibatech.dev/">Build log →</a><a href="https://tubaali.github.io/stay-local-jp/prototype/">3D prototype →</a><a href="https://tubaali.github.io/stay-local-jp/history/">Project history →</a></div>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">2026<br>Hackathon</div>
+    <div class="what">
+      <strong>Orbit Accord</strong><span class="org">· Middle Powers AI Safety Hackathon, Diplomacy track</span>
+      <div class="note">A browser game where you lead one of nine middle powers, like Japan or Korea, and try to get an AI safety rule passed by June 2027. It uses real supply-chain numbers, and countries react to your allies based on a sourced dataset of 2025 to 2026 foreign policy (41 countries, 69 relationships, 49 events). In playtests the rule only passed when countries holding chips, memory and other key supply-chain parts teamed up.</div>
+      <div class="r-links"><a href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html">Play it →</a><a href="https://github.com/TubaAli/middle-powers-hackathon">GitHub →</a><a href="https://github.com/TubaAli/middle-powers-hackathon/blob/main/data/geopolitics.json">Dataset →</a></div>
+    </div>
+  </div>
+
+  <div class="row-item">
+    <div class="when">2025 – now<br>Fellowship project</div>
+    <div class="what">
+      <strong>VISTORA</strong><span class="org">· Nippon Foundation and Salzburg Global</span>
+      <div class="note">I started this project on AI sign-language translation for children under 6.</div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="page-h2">Work</h2>
+<div class="rows">
+  <div class="row-item">
+    <div class="when">2023 – now</div>
+    <div class="what">
+      <strong>Rakuten Payment</strong><span class="org">· Senior Product Manager, AI</span>
+      <div class="note">I built the first prototype of our customer support AI agent in Claude Code. It now runs in the Rakuten Pay app and handles about 7,500 chats a day. I'm now working on agents toward a personal finance manager across cards, banking, securities, insurance and payments.</div>
+      <div class="r-links"><a href="patents.html">10 granted Japanese patents →</a></div>
+    </div>
+  </div>
+  <div class="row-item">
+    <div class="when">2019 – 2022</div>
+    <div class="what">
+      <strong>Fast Retailing (Uniqlo)</strong><span class="org">· Product Manager, Core Engineering</span>
+      <div class="note">Login and risk detection across 10+ microservice teams, and Uniqlo's shopping chat on LINE.</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="page-h2">Community</h2>
+<div class="rows">
+  <div class="row-item">
+    <div class="when">2025 – now</div>
+    <div class="what"><strong>Nippon Foundation and Salzburg Global Fellow</strong><span class="org">· 1 of 45</span></div>
+  </div>
+  <div class="row-item">
+    <div class="when">2022 – now</div>
+    <div class="what">
+      <strong>Women in Technology Japan</strong><span class="org">· technology and strategy consultant</span>
+      <div class="note">Talks at 4 Japanese universities and 20+ Tokyo companies, including Google, Microsoft and LinkedIn. Mentor to 10+ women in tech.</div>
+    </div>
+  </div>
+  <div class="row-item">
+    <div class="when">2023 – now</div>
+    <div class="what"><strong>AI hackathons</strong><span class="org">· judge at 3, mentor at 2</span></div>
+  </div>
+  <div class="row-item">
+    <div class="when">Now</div>
+    <div class="what"><strong>Independent advisor</strong><span class="org">· Mostro Japan, KK myAshisuto, NEXTPUBLIC</span></div>
+  </div>
+</div>
+
+<p class="contact-line">Master's in Design and Science, SDS, Chiba Institute of Technology (2026 to now) · B.Tech in Software Engineering, Delhi Technological University (2019)<br>
+<a href="mailto:tuba.ali1998@gmail.com">tuba.ali1998@gmail.com</a> · <a href="https://github.com/TubaAli">GitHub</a> · <a href="https://linkedin.com/in/tuba-ali">LinkedIn</a> · <a href="Tuba-Ali-Research-CV.pdf">CV (PDF)</a></p>
+
+</main>
+</body>
+</html>

@@ -12,7 +12,7 @@
   const JA = {
     page: {
       tagline: "つくる人 · 探求する人 · 橋をかける人 · 東京",
-      navCompass: "コンパス", navSprint: "AIスプリント", navNetwork: "ネットワーク", navResume: "履歴書 ↓", navOlo: "Olo", navIdeology: "思想",
+      navCompass: "コンパス", navSprint: "AIスプリント", navNetwork: "ネットワーク", navResume: "履歴書 ↓", navOlo: "Olo", navResearch: "研究", navIdeology: "思想",
       intro: `上のコンパスは、SDSで使っている<a href="https://sds.chibatech.dev/research/" target="_blank" rel="noopener">創造性のクレブス・サイクル</a>です。ここでは同じプロジェクトを分野ごとに並べています。◎ がついたものが、私のコンパスの中心です。`,
       heroH: "つくる。<br>探る。<br><em>つなぐ。</em>",
       heroSub: "Tubaです。何百万人が使うAIエージェントから、踊る6本脚のロボットまで、プロダクトをデザインしてつくっています。人との関係も大切につくり、ちがう文化や伝統をもつ人たちを結びつけています。",
